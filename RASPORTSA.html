@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RASPORTSA 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Alegreya+SC:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --cream: #fff3cf;
+      --gold: #f6b04f;
+      --orange: #e8772a;
+      --maroon: #5a1410;
+      --deep: #3a0d0b;
+      --ink: #4a100d;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px));
+      font-family: 'Alegreya SC', Georgia, serif;
+      color: var(--cream);
+      background: #b3241a url('COMING SOON.jpg') center / cover fixed no-repeat;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 800px;
+      padding: 34px 40px 36px;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(122, 32, 22, 0.93), rgba(58, 13, 11, 0.95));
+      box-shadow:
+        0 0 0 2px rgba(246, 176, 79, 0.55),
+        0 0 60px 14px rgba(246, 176, 79, 0.45),
+        0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: clamp(14px, 2.6vw, 20px);
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--cream);
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 243, 207, 0.5);
+    }
+
+    .top svg {
+      width: 30px;
+      height: 30px;
+      flex: none;
+    }
+
+    .logo {
+      margin: 22px 0;
+    }
+
+    .logo img {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(4px, 1.6vw, 14px);
+      margin: 8px 0 6px;
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pair {
+      display: flex;
+      gap: 5px;
+    }
+
+    .digit {
+      font-family: 'Alfa Slab One', Georgia, serif;
+      font-size: clamp(24px, 5.4vw, 46px);
+      line-height: 1;
+      min-width: 1.02em;
+      padding: 0.14em 0.04em 0.1em;
+      border-radius: 10px;
+      color: var(--maroon);
+      background: linear-gradient(180deg, #fff7de 0%, #ffe3a0 50%, #f6b04f 51%, #ffd88a 100%);
+      box-shadow:
+        0 4px 0 #b05a1b,
+        0 8px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .label {
+      margin-top: 10px;
+      font-size: clamp(11px, 2vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+    }
+
+    .sep {
+      font-family: 'Alfa Slab One', Georgia, serif;
+      font-size: clamp(18px, 3.6vw, 30px);
+      color: var(--gold);
+      padding-top: 0.12em;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin: 34px 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 34px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: clamp(16px, 3vw, 22px);
+      letter-spacing: 0.03em;
+      background: linear-gradient(100deg, #fff1c6, #f6b04f);
+      box-shadow:
+        0 6px 0 #a24d17,
+        0 10px 22px rgba(0, 0, 0, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn.sm {
+      font-size: clamp(12px, 2.4vw, 16px);
+    }
+
+    .btn svg {
+      width: 1.15em;
+      height: 1.15em;
+      fill: currentColor;
+      flex: none;
+    }
+
+    .btn:hover {
+      transform: translateY(3px);
+      box-shadow:
+        0 3px 0 #a24d17,
+        0 6px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn:focus-visible,
+    .ig a:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 243, 207, 0.5);
+      padding-top: 24px;
+    }
+
+    .ig {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 700;
+    }
+
+    .ig a {
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .ig a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 24px 16px 28px;
+      }
+
+      .btn {
+        padding: 14px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .ig a {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Header -->
+    <div class="top">
+      <span>SMA LABSCHOOL CIRACAS</span>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2v5" stroke="#f6b04f" stroke-width="2" />
+        <path d="M16 3l6 2-6 2z" fill="#f6b04f" />
+        <path d="M16 7L4 18h24z" fill="#fff3cf" />
+        <path d="M16 7l-4 11h8z M16 7L8 18h4z M16 7l8 11h-4z" fill="#c8402a" opacity="0.85" />
+        <path d="M5 18h22v10H5z" fill="#fff3cf" />
+        <path d="M13 28v-7a3 3 0 016 0v7z" fill="#5a1410" />
+      </svg>
+      <span>OSIS AKSHADARA ADHIYATRA</span>
+    </div>
+
+    <h1 class="logo">
+      <img src="Untitled Design.png" alt="RASPORTSA 2027" />
+    </h1>
+
+    <div class="timer" role="timer" aria-label="Hitung mundur">
+      <div class="unit">
+        <div class="pair">
+          <span class="digit" id="d1">0</span>
+          <span class="digit" id="d2">0</span>
+        </div>
+        <div class="label">DAYS</div>
+      </div>
+
+      <div class="sep">:</div>
+
+      <div class="unit">
+        <div class="pair">
+          <span class="digit" id="h1">0</span>
+          <span class="digit" id="h2">0</span>
+        </div>
+        <div class="label">HOURS</div>
+      </div>
+
+      <div class="sep">:</div>
+
+      <div class="unit">
+        <div class="pair">
+          <span class="digit" id="m1">0</span>
+          <span class="digit" id="m2">0</span>
+        </div>
+        <div class="label">MINUTES</div>
+      </div>
+
+      <div class="sep">:</div>
+
+      <div class="unit">
+        <div class="pair">
+          <span class="digit" id="s1">0</span>
+          <span class="digit" id="s2">0</span>
+        </div>
+        <div class="label">SECONDS</div>
+      </div>
+    </div>
+
+    <nav class="links" aria-label="Menu utama">
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h12v2H5v14h14v-6h2v8H3zM20.7 3.3l-9 9-.7 3.4 3.4-.7 9-9z" />
+        </svg>
+        PENDAFTARAN
+      </a>
+
+      <a class="btn sm" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 5h8l2 2h10v3H6l-4 9zM6.5 12H24l-4 8H2z" />
+        </svg>
+        FORM PENDAFTARAN &amp; ALBUM PESERTA
+      </a>
+
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 2h8l6 6v14H6zm7 1.5V9h5.5z" />
+        </svg>
+        GUIDEBOOK
+      </a>
+
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 5h20v2l-10 6L2 7zm0 4.5l10 6 10-6V19H2z" />
+        </svg>
+        PROPOSAL TERBUKA
+      </a>
+
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h18v14H8l-5 4z" />
+        </svg>
+        CONTACT PERSON
+      </a>
+    </nav>
+
+    <footer>
+      <div class="ig">
+        <a href="https://instagram.com/osissmalabscira" target="_blank" rel="noopener noreferrer">
+          @osissmalabscira
+        </a>
+        <a href="https://instagram.com/rasportsa2027" target="_blank" rel="noopener noreferrer">
+          @rasportsa2027
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const TARGET_DATE = new Date('2027-01-05T20:00:00+07:00').getTime();
+    const UNITS = ['d', 'h', 'm', 's'];
+
+    function setDigits(key, value) {
+      const text = String(value).padStart(2, '0');
+      document.getElementById(`${key}1`).textContent = text[0];
+      document.getElementById(`${key}2`).textContent = text[1];
+    }
+
+    function updateCountdown() {
+      const diff = Math.max(0, Math.floor((TARGET_DATE - Date.now()) / 1000));
+      const values = [
+        Math.floor(diff / 86400),
+        Math.floor((diff % 86400) / 3600),
+        Math.floor((diff % 3600) / 60),
+        diff % 60
+      ];
+
+      UNITS.forEach((key, index) => setDigits(key, values[index]));
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
